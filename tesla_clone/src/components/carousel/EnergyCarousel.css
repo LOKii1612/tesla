@@ -1,0 +1,150 @@
+.carousel {
+    position: relative;
+    max-width: 98%;
+    height: 580px;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  
+  .carousel__track {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+    height: 100%;
+  }
+  
+  .carousel__slide {
+    min-width: 33.333%;
+    height: 100%;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-right: 20px;
+    flex-shrink: 0;
+  }
+  
+  .carousel__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+  }
+  
+  /* Overlay content */
+  .carousel__overlay {
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+    color: white;
+    max-width: 400px;
+  }
+  
+  .carousel__tag {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  
+  .carousel__title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    
+  }
+  
+  .carousel__subtitle {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+  
+  .carousel__buttons {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .carousel__btn {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .carousel__btn.primary {
+    background-color: #3E6AE1;
+    color: #fff;
+  }
+  
+  .carousel__btn.primary:hover {
+    background-color: #3457b1;
+  }
+  
+  .carousel__btn.secondary {
+    background-color: #fff;
+    color: #171a20;
+  }
+  
+  .carousel__btn.secondary:hover {
+    background-color: #eaeaea;
+  }
+  
+  /* Arrows */
+  .carousel__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.85);
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    padding: 8px 14px;
+    border-radius: 50%;
+    z-index: 2;
+    transition: background-color 0.3s ease;
+    display: none; /* Hide the cursor buttons */
+  }
+  
+  .carousel__arrow:hover {
+    background-color: #fff;
+  }
+  
+  .carousel__arrow--left {
+    left: 20px;
+  }
+  
+  .carousel__arrow--right {
+    right: 20px;
+  }
+  
+  /* Dots */
+  .carousel__dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+  }
+  
+  .carousel__dot {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  
+  .carousel__dot.active {
+    background-color: #fff;
+  }
+  
+  /* Responsive: shrink height on small screens */
+  @media (max-width: 1100px) {
+    .carousel {
+      max-width: 90%;
+      height: auto;
+      aspect-ratio: 1024 / 580; /* Maintain Tesla aspect ratio */
+    }
+  }

@@ -1,0 +1,81 @@
+/* Wrapper to manage the map's placement within your page layout */
+.map-wrapper {
+  width: 100%;
+  max-width: 1400px; 
+  margin: 40px auto; 
+  padding: 0 20px;
+}
+
+/* CRITICAL: The map must have a defined height */
+.charger-map {
+  height: 600px; 
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  
+  /* Prevents browser from zooming the entire page */
+  touch-action: none; 
+}
+
+/* --- LEAFLET OVERRIDES (To achieve the Tesla minimalist look) --- */
+
+/* Hide default controls and attribution */
+.leaflet-control-container,
+.leaflet-container .leaflet-control-attribution {
+  display: none !important;
+}
+
+/* --- DOT STYLING (Targets Leaflet's SVG Path Elements) --- */
+
+.red-dot {
+    fill: #E31B23; /* Tesla-like red */
+    stroke: none; 
+}
+
+.grey-dot {
+    fill: #777777; /* Neutral grey */
+    stroke: none; 
+}
+
+/* --- Custom Control Styling --- */
+
+/* Positions the custom buttons over the map */
+.map-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1000; 
+    display: flex;
+    gap: 10px;
+}
+
+.find-me-button, .fullscreen-button {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    color: #171a20;
+}
+
+.find-me-button:hover, .fullscreen-button:hover {
+    background-color: #f0f0f0;
+}
+
+/* Mock Icons */
+.find-me-icon::before {
+    content: '\25CD'; 
+    font-size: 18px;
+    margin-right: 5px;
+}
+.fullscreen-icon::before {
+    content: '\2922'; 
+    font-size: 18px;
+    line-height: 1;
+}

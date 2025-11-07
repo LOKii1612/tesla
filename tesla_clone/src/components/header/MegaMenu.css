@@ -1,0 +1,152 @@
+.mega-menu {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background-color: white;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    padding: 50px 40px 40px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+    z-index: 9;
+  }
+  
+  .mega-menu.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  
+  .mega-menu__inner {
+    display: flex;
+    max-width: 950px;
+    width: 100%;
+    gap: 30px;
+    padding-right: 20px;
+  }
+  
+  .mega-menu__vehicles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    flex-grow: 1;
+  }
+  
+  .vehicle-item {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  
+  .vehicle-item__image {
+    width: 100%;
+    max-width: 170px;
+    height: auto;
+    margin-bottom: 5px;
+  }
+  
+  .vehicle-item__name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0px;
+    color: #171a20;
+    font-family: 'Gotham SSm A', 'Gotham SSm B', sans-serif;
+  }
+  
+  .vehicle-item__links {
+      margin-top: 5px;
+  }
+  
+  .vehicle-item__links a {
+    display: inline-block;
+    margin: 0 6px;
+    color: #5c5e62;
+    font-size: 0.9rem;
+    text-decoration: none;
+    padding: 4px 0px;
+    border-bottom: 1px solid transparent;
+    transition: border-bottom 0.2s ease;
+    font-family: 'Gotham SSm A', 'Gotham SSm B', sans-serif;
+  }
+  
+  .vehicle-item__links a:hover {
+    background-color: transparent;
+    border-bottom: 1px solid #171a20;
+    color: #171a20;
+  }
+  
+  .mega-menu__sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 10px;
+    padding-left: 20px;
+    border-left: 1px solid #eee;
+    width: 150px;
+    flex-shrink: 0;
+  }
+  
+  .mega-menu__sidebar a {
+    color: #171a20;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 5px 0;
+    white-space: nowrap;
+    font-family: 'Gotham SSm A', 'Gotham SSm B', sans-serif;
+  }
+  
+  .mega-menu__sidebar a:hover {
+    color: #3E6AE1;
+  }
+
+  /* Discover three-column layout */
+.mega-menu__columns {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    padding: 40px 0;
+    max-width: 950px;
+    margin: 0 auto;
+  }
+  
+  .mega-menu__column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+  }
+  
+  .mega-menu__column h4 {
+    font-size: 0.9rem;
+    color: #5c5e62;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  
+  .mega-menu__column a {
+    color: #171a20;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  
+  .mega-menu__column a:hover {
+    color: #3E6AE1;
+  }
+  
+  /* Shop 4-image layout - no sidebar */
+  .mega-menu__shop {
+    justify-content: center;
+    grid-template-columns: repeat(4, 1fr);
+  }

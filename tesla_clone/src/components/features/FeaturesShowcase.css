@@ -1,0 +1,166 @@
+.features-showcase-section {
+    background-color: #f4f4f4;
+    padding: 0;
+}
+
+.features-showcase-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Two columns */
+    gap: 24px;
+    width: 1200px;
+    height: 640px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.features-card {
+    position: relative;
+    background-color: white; /* Fallback for image card background */
+    border-radius: 12px;
+    overflow: hidden; /* Important for image/video corners */
+    min-height: unset; /* Adjust as needed */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Push content to the bottom */
+}
+
+/* Video specific styles */
+.features-card.video-card {
+    background-color: black; /* Background for video card */
+}
+
+.features-card__video, .features-card__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cover the entire card area */
+    z-index: 1; /* Below the content overlay */
+}
+
+.features-card__video-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 3; /* Above video and content */
+}
+
+.video-control-button {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+.video-control-button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Content overlay for both video and image cards */
+.features-card__content,
+.features-card__content--overlay {
+    position: absolute; /* Make it stack on top of video/image */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 60%);
+    color: white; /* Default text color for overlay content */
+    z-index: 2; /* Above the video/image */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    text-align: left;
+    min-height: 180px;
+}
+
+.features-card__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    color: white; /* Title is always white on the overlay */
+    padding: 0 32px 12px 32px;
+}
+
+.features-card__buttons {
+    display: flex;
+    gap: 15px;
+    margin: 0 0 32px 32px;
+}
+
+.features-card__button {
+    font-family: 'Montserrat', sans-serif;
+    border-radius: 5px;
+    padding: 10px 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+/* Primary button style (Demo Drive, Discover) */
+.features-card__button--primary {
+    background-color: #3e6ae1;
+    color: white;
+    /* border: 2px solid white; */
+}
+
+.features-card__button--primary:hover {
+    background-color: #3457b1;
+    color: white;
+    border-color: white;
+}
+
+/* Secondary button style (Learn More) */
+.features-card__button--secondary {
+    background-color: white;
+    color: #171a20;
+    border: 2px solid white;
+}
+
+.features-card__button--secondary:hover {
+    background-color: white;
+    color: #171a20;
+    border-color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .features-showcase-container {
+        grid-template-columns: 1fr; /* Stack cards on smaller screens */
+    }
+}
+
+@media (max-width: 600px) {
+    .features-card__title {
+        font-size: 2rem;
+    }
+    .features-card__content {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .features-showcase-container {
+        width: 100vw;
+        height: auto;
+        grid-template-columns: 1fr;
+    }
+    .features-card {
+        height: 320px;
+    }
+}

@@ -1,0 +1,127 @@
+.find-charge-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  /* Matches the general height of the reference section */
+  min-height: 236px; 
+  padding: 40px 0; /* Add vertical padding for breathing room */
+
+  /* Center the content and constrain the overall width */
+  max-width: 1400px;
+  margin: 0 auto; 
+  
+  font-family: 'Montserrat', sans-serif;
+  color: #171a20;
+}
+
+/* --- Left Section (Text and Buttons) --- */
+.charge-banner__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 50%;
+  padding-left: 20px; /* Internal padding */
+}
+
+.charge-banner__title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+}
+
+.charge-banner__subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #5c5e62;
+  margin: 0 0 30px 0;
+}
+
+.charge-banner__buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  padding: 10px 30px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.btn--dark {
+  background-color: #171a20;
+  color: white;
+  border: 2px solid #171a20;
+}
+
+.btn--dark:hover {
+  background-color: black;
+}
+
+.btn--light {
+  background-color: #f4f4f4;
+  color: #171a20;
+  border: 2px solid #f4f4f4;
+}
+
+.btn--light:hover {
+  background-color: #e6e6e6;
+}
+
+/* --- Right Section (Statistics) --- */
+.charge-banner__right {
+  display: flex;
+  gap: 60px; /* Reduced gap slightly to make room for divider */
+  align-items: center;
+  padding-right: 20px;
+  position: relative; /* Container for the absolute divider */
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stats-item__numbers {
+  display: flex;
+  align-items: center;
+  font-size: 3.5rem; /* Increased size to be more prominent */
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.stats-item__icon {
+  margin-left: 10px;
+  margin-top: -5px; /* Nudge icon up to align with large numbers */
+}
+
+.stats-item__icon--red {
+  color: #e31b23;
+}
+
+.stats-item__icon--grey {
+  color: #777;
+}
+
+.stats-item__label {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #5c5e62;
+}
+
+/* --- Vertical Divider Line --- */
+.charge-banner__right::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80px; /* Height of the vertical line */
+  width: 1px;
+  background-color: #ccc; /* Light grey divider color */
+}

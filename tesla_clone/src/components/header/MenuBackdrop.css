@@ -1,0 +1,18 @@
+.menu-backdrop {
+  position: fixed;
+  top: 60px; /* Start below the header */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+  
+  /* Animation properties */
+  opacity: 0;
+  pointer-events: none; /* Can't be clicked when hidden */
+  transition: opacity 0.3s ease-out;
+  z-index: 8; /* Below the menus, above the page content */
+}
+
+.menu-backdrop.is-visible {
+  opacity: 1;
+}

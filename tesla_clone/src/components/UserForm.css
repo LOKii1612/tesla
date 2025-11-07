@@ -1,0 +1,174 @@
+/* --- Global Form Container and Layout --- */
+.form-page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  min-height: 80vh;
+  background-color: #f8f8f8; /* Light gray background to distinguish section */
+  font-family: 'Montserrat', sans-serif;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 500px;
+  padding: 40px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.form-container h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #171a20;
+}
+
+.form-subtitle {
+  font-size: 0.95rem;
+  color: #5c5e62;
+  margin-bottom: 30px;
+}
+
+.tesla-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px; /* Spacing between side-by-side inputs */
+}
+
+.input-group {
+  flex: 1;
+}
+
+.input-group.full-width {
+  flex: 0 0 100%;
+}
+
+/* --- Tesla Input/Select Styling --- */
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #d1d1d1;
+  border-radius: 5px;
+  font-size: 1rem;
+  background-color: #f4f4f4; /* Very light gray background */
+  color: #171a20;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  outline: none;
+  /* Reset browser defaults for clean look */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Custom placeholder text color */
+.input-group input::placeholder {
+    color: #a0a0a0;
+}
+
+.input-group select option:first-child {
+    color: #a0a0a0;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #000000; /* Dark black border on focus */
+  background-color: white;
+  box-shadow: 0 0 0 1px #000000;
+}
+
+/* --- Validation & Error Styling --- */
+
+.input-error {
+  border-color: #e31b23 !important; /* Red border for errors */
+  background-color: #fffafa !important;
+}
+
+.error-message {
+  color: #e31b23;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  text-align: left;
+}
+
+/* --- Checkbox Styling --- */
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: #5c5e62;
+}
+
+.form-checkbox input[type="checkbox"] {
+  /* Reset checkbox appearance and position it properly */
+  height: 16px;
+  width: 16px;
+  margin-top: 3px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.form-checkbox .checkbox-label a {
+  color: #3E6AE1;
+  text-decoration: underline;
+}
+
+
+/* --- Submit Button Styling --- */
+.submit-button {
+  width: 100%;
+  background-color: #3E6AE1;
+  color: white;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+  margin-top: 20px;
+}
+
+.submit-button:hover:not(:disabled) {
+  background-color: #3457b1;
+}
+
+/* Disabled State */
+.submit-button:disabled {
+  background-color: #cccccc;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* --- Success Message Styling --- */
+.form-success-message {
+  border: 2px solid #3E6AE1;
+  background-color: #f0f8ff;
+  padding: 40px;
+}
+
+.success-icon-header {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #3E6AE1;
+  margin-bottom: 20px;
+}
+
+.reset-button {
+    background-color: #171a20; /* Dark button for the new request */
+    margin-top: 25px; 
+    padding: 12px 20px;
+}
+
+.reset-button:hover {
+    background-color: black;
+}

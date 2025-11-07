@@ -1,0 +1,60 @@
+.simple-menu {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-color: white;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  overflow: hidden;
+  pointer-events: none;
+  
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  z-index: 998; /* Updated z-index */
+}
+.simple-menu.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.simple-menu__inner {
+  display: flex;
+  gap: 80px;
+  max-width: 950px;
+  width: 100%;
+  margin: 0 auto;
+  justify-content: center;
+}
+.simple-menu__column {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.simple-menu__title {
+  color: #8e8e8e;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.simple-menu__list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.simple-menu__list a {
+  color: #171a20;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.simple-menu__list a:hover {
+  color: #3E6AE1;
+}

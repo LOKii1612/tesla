@@ -1,0 +1,81 @@
+/* Container for both sections to manage overall width and centering */
+.footer-wrapper {
+    max-width: 1200px; /* Aligns with the overall content width */
+    margin: 50px auto 0 auto; /* Adjust top margin as needed, no bottom margin here */
+    padding: 0 24px; /* Internal padding */
+    text-align: center; /* Center content within its wrapper */
+    margin-bottom: 70px;
+}
+
+/* First Div: Terms Caption */
+.terms-caption-container {
+    margin-bottom: 20px; /* Space between the caption and the footer nav */
+    text-align: left;
+}
+
+.tds-text-caption {
+    color: #5C5E62; /* As per Image 1 */
+    font-family: "Universal Sans Text", -apple-system, Arial, sans-serif; /* As per Image 1 */
+    font-size: 12px; /* As per Image 1 */
+    padding: 0px 0px 14px 0px; /* As per Image 1, adjusted for top/bottom */
+    line-height: 1.5; /* Ensure readability */
+    font-weight: bolder;
+}
+
+.tds-text-caption .tds-link {
+    color: #5C5E62; /* Link color to match text */
+    text-decoration: underline; /* Underline for links */
+    transition: color 0.3s ease;
+}
+
+.tds-text-caption .tds-link:hover {
+    color: #171a20; /* Darker on hover */
+}
+
+/* Second Div: Footer Navigation */
+.tds-footer-nav {
+    max-width: 1200px; /* Max width for the nav container */
+    margin: 0 auto; /* Center the navigation */
+    padding: 0; /* Remove default padding */
+    height: 70px; /* As per Image 2 */
+    display: flex;
+    justify-content: center; /* Center the links horizontally */
+    align-items: center; /* Center the links vertically */
+}
+
+.tds-footer-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+    justify-content: center; /* Center items if they wrap */
+    gap: 15px; /* Space between links */
+}
+
+.tds-footer-nav li a {
+    color: #5C5E62; /* As per Image 2 */
+    font-family: "Universal Sans Text", -apple-system, system-ui, sans-serif; /* As per Image 2 */
+    font-size: 12px; /* As per Image 2 */
+    text-decoration: none;
+    padding: 0px 14px; /* Padding for individual link items to define click area */
+    transition: color 0.3s ease;
+    font-weight: bolder;
+}
+
+.tds-footer-nav li a:hover {
+    color: #000000; /* Darker on hover */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .footer-wrapper {
+        padding: 0 15px;
+    }
+    .tds-footer-nav ul {
+        gap: 10px; /* Reduce gap on smaller screens */
+    }
+    .tds-footer-nav li a {
+        padding: 0px 8px; /* Reduce padding on smaller screens */
+    }
+}

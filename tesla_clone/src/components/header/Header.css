@@ -1,0 +1,122 @@
+/* --- CRITICAL FIX: The outer container is now fixed and high-z-index --- */
+.header-container {
+  position: fixed; /* Make the container stick to the top */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999; /* Max z-index to win all layering conflicts */
+  background-color: #ffffff; /* Must have a background so elements below don't bleed through */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Optional: subtle shadow */
+}
+
+/* The inner header content is now just flexed within its fixed container */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 48px;
+  min-height: 60px;
+  font-family: "Universal Sans Text", -apple-system, Arial, sans-serif;;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* Wordmark SVG styles */
+.header__logo-svg {
+  height: 15px;
+  width: auto;
+  color: #171a20; /* Black text/logo */
+  display: block;
+}
+
+/* Center and Right Menu styles */
+.header__center, .header__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tds-icon-person {
+  display: block;
+  color: #000;
+}
+.header__center a, .header__right a {
+  text-decoration: none;
+  color: #171a20; /* Black text/logo */
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+.header__center a:hover {
+  background-color: hsla(0, 0%, 0%, 0.05);
+}
+.header__right a {
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header__right a:hover {
+  background-color: hsla(0, 0%, 0%, 0.05);
+}
+
+/* ...existing code... */
+
+/* Hamburger icon styles */
+.header__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  z-index: 10001;
+}
+
+.header__hamburger span {
+  height: 3px;
+  width: 26px;
+  background: #171a20;
+  margin: 4px 0;
+  border-radius: 2px;
+  transition: 0.3s;
+  display: block;
+}
+
+/* Responsive styles */
+@media (max-width: 900px) {
+  .header__center,
+  .header__right {
+    display: none;
+  }
+  .header__hamburger {
+    display: flex;
+  }
+  .header-container {
+    padding-right: 16px;
+  }
+  /* Show menu when active */
+  .header__menu--active {
+    display: flex !important;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    z-index: 10000;
+    padding: 16px 0;
+    gap: 0;
+  }
+  .header__menu--active a {
+    padding: 16px 24px;
+    border-radius: 0;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #eee;
+    width: 100%;
+    text-align: left;
+  }
+}
